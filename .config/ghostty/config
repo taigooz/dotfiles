@@ -1,0 +1,96 @@
+# Window Aesthetics 
+background-opacity =1
+
+# Hide the native macOS title bar and window buttons
+macos-titlebar-style = "hidden"
+
+# Recommended layout tweaks
+window-padding-x = 12
+window-padding-y = 12
+window-decoration = true
+
+# Quick Terminal
+quick-terminal-position = top
+quick-terminal-screen = mouse
+quick-terminal-autohide = true
+quick-terminal-animation-duration = 0.15
+
+
+# >>> ghostty-cursor-shaders >>>
+custom-shader-animation = true
+custom-shader = shaders/cursor_smear.glsl
+# custom-shader = shaders/manga_blaze_terminal_green.glsl
+# custom-shader = shaders/sparkle_neo.glsl
+# custom-shader = shaders/crt_green.glsl
+# custom-shader = shaders/cursor_tail.glsl
+# custom-shader = shaders/cursor_smear_fade_original.glsl
+# <<< ghostty-cursor-shaders <<<
+
+background-blur-radius = 20
+
+shell-integration = zsh
+
+font-family = "Maple Mono NF"
+
+theme = everforest-dark-hard
+
+#background = #1D2825
+
+mouse-hide-while-typing = true
+
+macos-icon = custom
+
+# Recommended layout tweaks
+#window-padding-x = 12
+window-decoration = true
+
+window-padding-x = 10
+window-padding-y = 8
+window-save-state = always
+window-theme = auto
+
+# # # BINDINGS # # #
+# Go to the N window in tmux in tmux it is Ctrl+b+number
+keybind = super+digit_1=text:\x021
+keybind = super+digit_2=text:\x022
+keybind = super+digit_3=text:\x023
+keybind = super+digit_4=text:\x024
+keybind = super+digit_5=text:\x025
+keybind = super+digit_6=text:\x026
+keybind = super+digit_7=text:\x027
+keybind = super+digit_8=text:\x028
+keybind = super+digit_9=text:\x029
+
+# New tmux window on Cmd+t in tmux it is Ctrl+b+c
+keybind = control+t=text:\x02\x63
+
+# Switch to a window using tmux-fzf on Cmd+p in tmux it is Ctrl+b+w
+keybind = super+p=text:\x02\x54
+
+# Rename a tmux window on Cmd+r in tmux it is Ctrl+b+,
+keybind = super+r=text:\x02\x2c
+
+# Go to the previous tmux window on Cmd+h in tmux it is Ctrl+b+p
+keybind = super+h=text:\x02\x70
+
+# Go to the next tmux window on Cmd+l in tmux it is Ctrl+b+n
+keybind = super+l=text:\x02\x6e
+
+# Split the window horizontally on Cmd+[ (Ctrl+b+")
+keybind = super+[=text:\x02\x22
+
+# Split the window vertically on Cmd+] (Ctrl+b+%)
+keybind = super+]=text:\x02\x25
+
+# Toggle pane zoom on Cmd+z in tmux it is Ctrl+b+z
+keybind = super+z=text:\x02\x7a
+
+# Move tmux window to left on Cmd+i in tmux it is M-i (alt+i it is a custom keybind)
+keybind = super+i=text:\x1bi
+
+#Move tmux window to right on Cmd+o in tmux it is M-o (alt+o it is a custom keybind)
+keybind = super+o=text:\x1bo
+
+keybind = global:ctrl+grave_accent=toggle_quick_terminal
+
+macos-option-as-alt = left

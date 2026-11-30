@@ -1,0 +1,154 @@
+# AeroSpace config
+# Put this at ~/.config/aerospace/aerospace.toml  (or ~/.aerospace.toml)
+# Reload after editing:  alt-shift-; then esc   (or: aerospace reload-config)
+#
+# MODIFIER: plain alt. tmux pane resizing moved to prefix + H/J/K/L, and
+# vim-tmux-navigator's ctrl-h/j/k/l is untouched.
+# NOTE: alt-h/j/k/l and alt-1..9 are now captured globally by AeroSpace,
+# so other apps (tmux, nvim) can no longer use those keys.
+
+# Version marker used by newer AeroSpace releases. If AeroSpace reports this key
+# as unknown, delete this line.
+config-version = 2
+
+start-at-login = true
+
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+accordion-padding = 30
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto' # wide monitor = side by side, tall = stacked
+
+# Mouse follows focus when the focused monitor changes
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+[key-mapping]
+preset = 'qwerty'
+
+[gaps]
+inner.horizontal = 8
+inner.vertical = 8
+outer.left = 8
+outer.bottom = 8
+outer.top = 8
+outer.right = 8
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Main mode keybindings
+# ─────────────────────────────────────────────────────────────────────────────
+[mode.main.binding]
+
+# Focus (vim keys)
+alt-h = 'focus left'
+alt-j = 'focus down'
+alt-k = 'focus up'
+alt-l = 'focus right'
+
+# Move the focused window
+alt-shift-h = 'move left'
+alt-shift-j = 'move down'
+alt-shift-k = 'move up'
+alt-shift-l = 'move right'
+
+# Layout
+alt-slash = 'layout tiles horizontal vertical'      # tiles, toggling split direction
+alt-comma = 'layout accordion horizontal vertical'  # stacked "accordion"
+alt-shift-f = 'layout floating tiling'                    # toggle floating <-> tiling
+alt-m = 'fullscreen'                                # maximize within workspace (not macOS fullscreen)
+
+# Resize quickly without a mode
+alt-minus = 'resize smart -50'
+alt-equal = 'resize smart +50'
+
+# Workspaces
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-7 = 'workspace 7'
+alt-8 = 'workspace 8'
+alt-9 = 'workspace 9'
+
+# Send the focused window to a workspace
+alt-shift-1 = 'move-node-to-workspace 1'
+alt-shift-2 = 'move-node-to-workspace 2'
+alt-shift-3 = 'move-node-to-workspace 3'
+alt-shift-4 = 'move-node-to-workspace 4'
+alt-shift-5 = 'move-node-to-workspace 5'
+alt-shift-6 = 'move-node-to-workspace 6'
+alt-shift-7 = 'move-node-to-workspace 7'
+alt-shift-8 = 'move-node-to-workspace 8'
+alt-shift-9 = 'move-node-to-workspace 9'
+
+# Jump back to the previous workspace
+alt-tab = 'workspace-back-and-forth'
+
+# Modes
+alt-r = 'mode resize'
+alt-shift-semicolon = 'mode service'
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Resize mode: press alt-r, then h/j/k/l repeatedly, esc/enter to leave
+# ─────────────────────────────────────────────────────────────────────────────
+[mode.resize.binding]
+h = 'resize width -50'
+l = 'resize width +50'
+j = 'resize height +50'
+k = 'resize height -50'
+enter = 'mode main'
+esc = 'mode main'
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Service mode: press alt-shift-; for rarely used actions
+# ─────────────────────────────────────────────────────────────────────────────
+[mode.service.binding]
+esc = ['reload-config', 'mode main']
+r = ['flatten-workspace-tree', 'mode main']   # reset layout of this workspace
+f = ['layout floating tiling', 'mode main']
+backspace = ['close-all-windows-but-current', 'mode main']
+
+# Join the focused window with a neighbor into a nested container
+h = ['join-with left', 'mode main']
+j = ['join-with down', 'mode main']
+k = ['join-with up', 'mode main']
+l = ['join-with right', 'mode main']
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Per-app rules. Apps that make no sense tiled float instead.
+# Find an app's id with:  aerospace list-apps
+# ─────────────────────────────────────────────────────────────────────────────
+[[on-window-detected]]
+if.app-id = 'com.apple.systempreferences'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.calculator'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.ActivityMonitor'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.finder'
+run = 'layout floating'
+
+# Example: always put an app on a workspace (uncomment and adjust)
+[[on-window-detected]]
+if.app-id = 'app.zen-browser.zen'
+run = 'move-node-to-workspace 1'
+
+[[on-window-detected]]
+if.app-id = 'com.mitchellh.ghostty'
+run = 'move-node-to-workspace 2'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.Music'
+run = 'move-node-to-workspace 3'
+
+[[on-window-detected]]
+if.app-id = 'com.hnc.Discord'
+run = 'move-node-to-workspace 4'
